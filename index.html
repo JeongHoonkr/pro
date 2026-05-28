@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마미톡 보험 가입내역서 — 정유진 마미님</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint:#7ECEC4; --mint-dark:#3FA89C; --mint-bg:#EAF7F5; --mint-header:#5BB8AC;
+  --pink:#F97BA3; --pink-bg:#FEE8F0;
+  --orange:#FF8C42; --orange-bg:#FFF0E8;
+  --purple:#9B72D0; --purple-bg:#F2ECFB;
+  --green:#4DB888; --green-bg:#E6F7EF;
+  --blue:#5AA8D8; --blue-bg:#E8F3FB;
+  --yellow:#D4A500; --yellow-bg:#FFF8DC;
+  --coral:#F97B7B; --coral-bg:#FFEEEE;
+  --gray-bg:#F5F7FA; --gray-line:#E4E8F0;
+  --text-head:#1A3A36; --text-dark:#262D42; --text-mid:#52587A; --text-light:#9299B2;
+  --white:#FFFFFF;
+  --shadow-card:0 2px 16px rgba(0,0,0,0.07);
+  --radius-card:18px; --radius-chip:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans KR',sans-serif;background:#EDF3F2;color:var(--text-dark);min-height:100vh;}
+.wrap{max-width:780px;margin:0 auto;padding:0 0 40px;}
+
+/* ─── HEADER ─── */
+.hdr{background:linear-gradient(160deg,#9DDBD3 0%,#6CC4BB 45%,#4AAFA6 100%);padding:28px 24px 32px;position:relative;overflow:hidden;}
+.hdr::before{content:'';position:absolute;top:-60px;right:-40px;width:240px;height:240px;background:rgba(255,255,255,0.1);border-radius:50%;pointer-events:none;}
+.hdr::after{content:'';position:absolute;bottom:-50px;left:20%;width:180px;height:180px;background:rgba(255,255,255,0.06);border-radius:50%;pointer-events:none;}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;position:relative;z-index:1;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:40px;height:40px;background:rgba(255,255,255,0.25);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.brand-name{font-size:15px;font-weight:800;color:#143330;line-height:1.2;}
+.brand-sub{font-size:11px;color:rgba(20,51,48,0.6);font-weight:400;}
+.badge{background:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.45);color:#143330;font-size:11px;font-weight:700;padding:5px 13px;border-radius:20px;white-space:nowrap;}
+.hdr-title-row{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;position:relative;z-index:1;}
+.hdr-name{font-size:19px;font-weight:900;color:#143330;letter-spacing:-0.5px;}
+.hdr-title{font-size:30px;font-weight:900;color:#143330;letter-spacing:-1px;}
+.hdr-sub{font-size:12px;color:rgba(20,51,48,0.6);margin-bottom:20px;position:relative;z-index:1;}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1;}
+.info-card{background:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.45);border-radius:14px;padding:12px 14px;backdrop-filter:blur(6px);}
+.info-card .lbl{font-size:10px;font-weight:600;color:rgba(20,51,48,0.6);margin-bottom:4px;letter-spacing:0.3px;text-transform:uppercase;}
+.info-card .val{font-size:13px;font-weight:700;color:#143330;line-height:1.35;}
+.info-card .val.big{font-size:22px;font-weight:900;color:#0A5E56;}
+.prem-row{display:flex;justify-content:space-between;align-items:center;padding:1px 0;}
+.prem-lbl{font-size:10px;color:rgba(20,51,48,0.55);font-weight:500;}
+.prem-amt{font-size:13px;font-weight:800;color:#143330;}
+.prem-amt.main{font-size:15px;color:#0A5E56;}
+
+/* ─── CHIPS ─── */
+.chips-wrap{background:var(--white);padding:20px 20px 16px;border-bottom:1px solid var(--gray-line);}
+.chips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.chip{display:flex;align-items:center;gap:7px;padding:11px 14px;border-radius:var(--radius-chip);font-size:13px;font-weight:700;cursor:pointer;user-select:none;transition:opacity .15s,transform .1s;}
+.chip:active{opacity:.8;transform:scale(.98);}
+.chip-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* ─── SECTIONS ─── */
+.sections{background:var(--gray-bg);}
+.sec{margin:10px 14px 0;background:var(--white);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden;}
+.sec-hdr{display:flex;align-items:center;gap:10px;padding:16px 18px;cursor:pointer;user-select:none;}
+.sec-hdr-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.sec-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.sec-title{font-size:15px;font-weight:800;letter-spacing:-0.3px;}
+.sec-count{font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px;white-space:nowrap;flex-shrink:0;}
+.sec-arrow{width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--gray-bg);flex-shrink:0;transition:transform .25s ease;}
+.sec-arrow svg{display:block;}
+.sec.open .sec-arrow{transform:rotate(180deg);}
+.sec-divider{height:1px;background:var(--gray-line);margin:0 18px;}
+.sec-body{display:none;overflow-x:hidden;}
+.sec.open .sec-body{display:block;}
+
+/* ─── TABLE (PC 기본) ─── */
+.cov-table{width:100%;border-collapse:collapse;font-size:12px;}
+.cov-table thead th{padding:9px 10px;text-align:left;font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.4px;background:var(--gray-bg);border-bottom:1px solid var(--gray-line);white-space:nowrap;}
+.cov-table thead th.r{text-align:right;}
+.cov-table thead th.c{text-align:center;}
+.cov-table tbody tr{border-bottom:1px solid var(--gray-line);}
+.cov-table tbody tr:last-child{border-bottom:none;}
+.cov-table tbody tr:hover{background:#F8FAFE;}
+.cov-table tbody td{padding:10px 10px;vertical-align:middle;font-size:12px;}
+.td-no{white-space:nowrap;color:var(--text-light);font-size:10px;font-weight:700;min-width:36px;}
+.td-name{font-weight:500;color:var(--text-dark);line-height:1.45;min-width:140px;}
+/* PC에서 td-name-sub 숨김 — 별도 컬럼 사용 */
+.td-name-sub{display:none;}
+.td-amt{text-align:right;font-weight:700;white-space:nowrap;min-width:64px;}
+.td-pre{text-align:right;color:var(--text-mid);white-space:nowrap;min-width:64px;font-size:11px;}
+.td-post{text-align:right;font-weight:600;white-space:nowrap;min-width:64px;}
+.td-term{text-align:center;color:var(--text-light);font-size:10px;white-space:nowrap;min-width:90px;}
+.td-ok{text-align:center;min-width:32px;}
+.badge-ok{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--green);border-radius:50%;color:white;font-size:10px;font-weight:800;}
+.tae-badge{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--pink-bg);color:var(--pink);margin-left:5px;vertical-align:middle;}
+.moma-badge{background:var(--purple-bg);color:var(--purple);}
+
+/* ─── BOTTOM PREM BOX ─── */
+.prem-box{margin:14px 14px 0;background:linear-gradient(135deg,#163A36,#1E5850);border-radius:var(--radius-card);padding:22px 20px;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;gap:0;align-items:center;}
+.pb-item{text-align:center;padding:0 8px;}
+.pb-lbl{font-size:10px;color:rgba(255,255,255,0.5);margin-bottom:6px;font-weight:500;}
+.pb-val{font-size:20px;font-weight:900;letter-spacing:-0.5px;}
+.pb-val.pre{color:#A0E8E0;}
+.pb-val.post{color:#7ED9A8;}
+.pb-val.date{color:#FFE566;font-size:16px;}
+.pb-line{background:rgba(255,255,255,0.12);height:40px;}
+
+/* ─── NOTICE ─── */
+.notice{margin:14px 14px 0;background:#FFF9F0;border:1.5px solid #FFD8A8;border-radius:var(--radius-card);padding:16px 18px;display:flex;gap:10px;}
+.notice-ico{font-size:18px;flex-shrink:0;margin-top:1px;}
+.notice-txt{font-size:11.5px;color:#7A4A1A;line-height:1.75;}
+.notice-txt strong{font-weight:700;color:#D4700A;}
+
+/* ─── MOBILE (640px 이하) ─── */
+@media(max-width:640px){
+  /* 레이아웃 */
+  .hdr{padding:22px 16px 26px;}
+  .hdr-title{font-size:24px;}
+  .hdr-name{font-size:16px;}
+  .info-grid{grid-template-columns:repeat(2,1fr);}
+  .chips-wrap{padding:14px 12px 10px;}
+  .chips-grid{grid-template-columns:repeat(2,1fr);}
+  .chip{font-size:12px;padding:10px 12px;}
+  .sec{margin:8px 10px 0;border-radius:14px;}
+  .sec-hdr{padding:14px 14px;}
+  .sec-title{font-size:14px;}
+
+  /* 테이블 → 카드 리스트로 전환 */
+  .cov-table thead{display:none !important;}
+  .cov-table{display:block;width:100%;}
+  .cov-table tbody{display:block;width:100%;}
+
+  /* 각 행 → flex 카드 */
+  .cov-table tbody tr{
+    display:flex !important;
+    align-items:center;
+    padding:12px 16px;
+    border-bottom:1px solid var(--gray-line);
+    background:white;
+  }
+  .cov-table tbody tr:last-child{border-bottom:none;}
+
+  /* 모든 td 기본 숨김 */
+  .cov-table tbody td{display:none !important;}
+
+  /* No. — 보임 */
+  .cov-table tbody td.td-no{
+    display:block !important;
+    width:32px;
+    flex-shrink:0;
+    font-size:10px;
+    font-weight:700;
+    color:var(--text-light);
+    align-self:flex-start;
+    padding-top:2px;
+    padding-left:0;
+    padding-right:0;
+  }
+
+  /* 담보명 영역 — 보임 */
+  .cov-table tbody td.td-name{
+    display:block !important;
+    flex:1;
+    min-width:0;
+    padding:0 10px 0 0;
+  }
+
+  /* 가입 체크 — 보임 */
+  .cov-table tbody td.td-ok{
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    width:26px;
+    padding:0;
+  }
+
+  /* 담보명 텍스트 */
+  .td-name-text{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--text-dark);
+    line-height:1.4;
+    word-break:keep-all;
+  }
+
+  /* 2번째 줄: 금액 + 납기 */
+  .td-name-sub{
+    display:flex !important;
+    align-items:center;
+    gap:6px;
+    margin-top:3px;
+  }
+  .td-name-amt{font-size:12px;font-weight:800;}
+  .td-name-term{font-size:10px;color:var(--text-light);}
+
+  .wrap{padding-bottom:36px;}
+}
+@media(max-width:380px){
+  .chips-grid{grid-template-columns:1fr 1fr;}
+  .chip{font-size:11px;padding:9px 10px;}
+  .td-name-text{font-size:12px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═══ HEADER ═══ -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <div class="brand-ico">🌸</div>
+      <div>
+        <div class="brand-name">마미톡 꿀팁연구소</div>
+        <div class="brand-sub">맞춤 설계 리포트</div>
+      </div>
+    </div>
+    <div class="badge">보험 가입내역서</div>
+  </div>
+  <div class="hdr-title-row">
+    <div class="hdr-name">정유진 마미님</div>
+    <div class="hdr-title">가입내역서</div>
+  </div>
+  <div class="hdr-sub">현대해상 굿앤굿어린이종합보험Q(Hi2601) · 2026.05.26 발행</div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="lbl">보험사</div>
+      <div class="val">현대해상화재</div>
+    </div>
+    <div class="info-card">
+      <div class="lbl">상품명</div>
+      <div class="val" style="font-size:11px;">굿앤굿어린이종합보험Q<br>1종(표준형) 기본플랜</div>
+    </div>
+    <div class="info-card">
+      <div class="lbl">총 담보 수</div>
+      <div class="val big">53개</div>
+    </div>
+    <div class="info-card">
+      <div class="lbl">출생전 보험료</div>
+      <div class="val big" style="font-size:18px;">85,140원</div>
+    </div>
+    <div class="info-card">
+      <div class="lbl">출생후 보험료</div>
+      <div class="val big" style="font-size:18px;">51,100원</div>
+    </div>
+    <div class="info-card">
+      <div class="lbl">출생예정일</div>
+      <div class="val" style="font-size:14px;font-weight:900;">2026.12.25</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CATEGORY CHIPS ═══ -->
+<div class="chips-wrap">
+  <div class="chips-grid">
+    <div class="chip" style="background:#FEE8F0;color:#F97BA3;" onclick="scrollToSec('s-birth')">
+      <div class="chip-dot" style="background:#F97BA3;"></div>태아·신생아
+    </div>
+    <div class="chip" style="background:#FFF0E8;color:#FF8C42;" onclick="scrollToSec('s-kids')">
+      <div class="chip-dot" style="background:#FF8C42;"></div>어린이 특화
+    </div>
+    <div class="chip" style="background:#E6F7EF;color:#4DB888;" onclick="scrollToSec('s-dis')">
+      <div class="chip-dot" style="background:#4DB888;"></div>암·뇌·심장
+    </div>
+    <div class="chip" style="background:#E8F3FB;color:#5AA8D8;" onclick="scrollToSec('s-surg')">
+      <div class="chip-dot" style="background:#5AA8D8;"></div>수술비
+    </div>
+    <div class="chip" style="background:#F2ECFB;color:#9B72D0;" onclick="scrollToSec('s-hosp')">
+      <div class="chip-dot" style="background:#9B72D0;"></div>입원일당
+    </div>
+    <div class="chip" style="background:#FFEEEE;color:#F97B7B;" onclick="scrollToSec('s-injury')">
+      <div class="chip-dot" style="background:#F97B7B;"></div>상해·골절·화상
+    </div>
+    <div class="chip" style="background:#FFF8DC;color:#D4A500;display:none;" onclick="scrollToSec('s-life')">
+      <div class="chip-dot" style="background:#D4A500;"></div>생활·배상
+    </div>
+    <div class="chip" style="background:#F2ECFB;color:#A084D0;" onclick="scrollToSec('s-mom')">
+      <div class="chip-dot" style="background:#A084D0;"></div>산모특약
+    </div>
+    <div class="chip" style="background:#F5F7FA;color:#8B92A8;" onclick="scrollToSec('s-etc')">
+      <div class="chip-dot" style="background:#8B92A8;"></div>납입지원·기타
+    </div>
+  </div>
+</div>
+
+<div class="sections">
+
+<!-- ① 태아·신생아 -->
+<div class="sec" id="s-birth">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#FEE8F0;">🍼</div>
+      <div class="sec-title" style="color:#F97BA3;">태아·신생아 보장</div>
+    </div>
+    <div class="sec-count" style="background:#FEE8F0;color:#F97BA3;">6개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">출생전</th><th class="r col-post">출생후</th>
+        <th class="c">납기/만기</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-no">387</td><td class="td-name"><span class="td-name-text">저체중아입원일당(3-60일) <span class="tae-badge">태아전용</span></span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97BA3;">5만원/일</span><span class="td-name-term">태아납1년만기</span></span></td><td class="td-amt" style="color:#F97BA3;">5만원/일</td><td class="td-pre col-pre">5,175원</td><td class="td-post col-post">-</td><td class="td-term">태아납1년만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">388</td><td class="td-name"><span class="td-name-text">선천장해출생(1종) <span class="tae-badge">태아전용</span></span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97BA3;">30만원</span><span class="td-name-term">태아납1년만기</span></span></td><td class="td-amt" style="color:#F97BA3;">30만원</td><td class="td-pre col-pre">5,334원</td><td class="td-post col-post">-</td><td class="td-term">태아납1년만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">389</td><td class="td-name"><span class="td-name-text">선천장해출생(2종) <span class="tae-badge">태아전용</span></span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97BA3;">1백만원</span><span class="td-name-term">태아납1년만기</span></span></td><td class="td-amt" style="color:#F97BA3;">1백만원</td><td class="td-pre col-pre">3,637원</td><td class="td-post col-post">-</td><td class="td-term">태아납1년만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">390</td><td class="td-name"><span class="td-name-text">선천장해출생(3종) <span class="tae-badge">태아전용</span></span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97BA3;">1천만원</span><span class="td-name-term">태아납1년만기</span></span></td><td class="td-amt" style="color:#F97BA3;">1천만원</td><td class="td-pre col-pre">1,077원</td><td class="td-post col-post">-</td><td class="td-term">태아납1년만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">391</td><td class="td-name"><span class="td-name-text">선천변형두상진단 <span class="tae-badge">태아전용</span></span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97BA3;">30만원</span><span class="td-name-term">태아납1년만기</span></span></td><td class="td-amt" style="color:#F97BA3;">30만원</td><td class="td-pre col-pre">1,989원</td><td class="td-post col-post">-</td><td class="td-term">태아납1년만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">392</td><td class="td-name"><span class="td-name-text">신생아질병입원일당(1-120일) <span class="tae-badge">태아전용</span></span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97BA3;">1만원/일</span><span class="td-name-term">태아납1년만기</span></span></td><td class="td-amt" style="color:#F97BA3;">1만원/일</td><td class="td-pre col-pre">2,677원</td><td class="td-post col-post">-</td><td class="td-term">태아납1년만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ② 어린이 특화 -->
+<div class="sec" id="s-kids">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#FFF0E8;">🧒</div>
+      <div class="sec-title" style="color:#FF8C42;">어린이 특화 보장</div>
+    </div>
+    <div class="sec-count" style="background:#FFF0E8;color:#FF8C42;">9개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">출생전</th><th class="r col-post">출생후</th>
+        <th class="c">납기/만기</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-no">109</td><td class="td-name"><span class="td-name-text">심장관련소아특정질병진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">1천만원</span><span class="td-name-term">15년납20세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">1천만원</td><td class="td-pre col-pre">636원</td><td class="td-post col-post" style="color:#FF8C42;">296원</td><td class="td-term">15년납20세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">122</td><td class="td-name"><span class="td-name-text">수족구진단(연간1회한)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">20만원</span><span class="td-name-term">15년납20세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">20만원</td><td class="td-pre col-pre">1,170원</td><td class="td-post col-post" style="color:#FF8C42;">2,086원</td><td class="td-term">15년납20세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">131</td><td class="td-name"><span class="td-name-text">뇌성마비진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">1천만원</span><span class="td-name-term">전기납6세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">1천만원</td><td class="td-pre col-pre">2,140원</td><td class="td-post col-post" style="color:#FF8C42;">930원</td><td class="td-term">전기납6세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">134</td><td class="td-name"><span class="td-name-text">어린이특정감염병Ⅱ(로타바이러스장염)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">30만원</span><span class="td-name-term">15년납20세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">30만원</td><td class="td-pre col-pre">96원</td><td class="td-post col-post" style="color:#FF8C42;">66원</td><td class="td-term">15년납20세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">135</td><td class="td-name"><span class="td-name-text">어린이특정감염병Ⅱ(RSV감염)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">10만원</span><span class="td-name-term">15년납20세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">10만원</td><td class="td-pre col-pre">151원</td><td class="td-post col-post" style="color:#FF8C42;">78원</td><td class="td-term">15년납20세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">177</td><td class="td-name"><span class="td-name-text">선천이상입원일당(1-120일)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">1만원/일</span><span class="td-name-term">15년납20세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">1만원/일</td><td class="td-pre col-pre">336원</td><td class="td-post col-post" style="color:#FF8C42;">131원</td><td class="td-term">15년납20세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">248</td><td class="td-name"><span class="td-name-text">어린이개흉심장수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">3백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">3백만원</td><td class="td-pre col-pre">84원</td><td class="td-post col-post" style="color:#FF8C42;">180원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">249</td><td class="td-name"><span class="td-name-text">어린이심장시술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">2백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">2백만원</td><td class="td-pre col-pre">212원</td><td class="td-post col-post" style="color:#FF8C42;">98원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">234</td><td class="td-name"><span class="td-name-text">자녀10대질병수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#FF8C42;">50만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#FF8C42;">50만원</td><td class="td-pre col-pre">350원</td><td class="td-post col-post" style="color:#FF8C42;">210원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ③ 암·뇌·심장 -->
+<div class="sec" id="s-dis">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#E6F7EF;">🧬</div>
+      <div class="sec-title" style="color:#4DB888;">암·뇌·심장 (3대질병)</div>
+    </div>
+    <div class="sec-count" style="background:#E6F7EF;color:#4DB888;">14개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">출생전</th><th class="r col-post">출생후</th>
+        <th class="c">납기/만기</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-no">069</td><td class="td-name"><span class="td-name-text">암진단Ⅱ(유사암제외)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">1억원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">1억원</td><td class="td-pre col-pre">2,100원</td><td class="td-post col-post" style="color:#4DB888;">4,920원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">074</td><td class="td-name"><span class="td-name-text">유사암진단Ⅱ</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">2천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">2천만원</td><td class="td-pre col-pre">100원</td><td class="td-post col-post" style="color:#4DB888;">400원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">079</td><td class="td-name"><span class="td-name-text">다발성소아암진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">5천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">5천만원</td><td class="td-pre col-pre">360원</td><td class="td-post col-post" style="color:#4DB888;">1,210원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">081</td><td class="td-name"><span class="td-name-text">재진단암진단Ⅱ</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">2천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">2천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#4DB888;">734원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">089</td><td class="td-name"><span class="td-name-text">뇌혈관질환(Ⅰ)진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">2천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">2천만원</td><td class="td-pre col-pre">8원</td><td class="td-post col-post" style="color:#4DB888;">200원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">090</td><td class="td-name"><span class="td-name-text">뇌혈관질환(Ⅱ)진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">2천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">2천만원</td><td class="td-pre col-pre">340원</td><td class="td-post col-post" style="color:#4DB888;">340원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">094</td><td class="td-name"><span class="td-name-text">심혈관질환(특정Ⅰ, I49제외)진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">2천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">2천만원</td><td class="td-pre col-pre">480원</td><td class="td-post col-post" style="color:#4DB888;">1,160원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">096</td><td class="td-name"><span class="td-name-text">심혈관질환(주요심장염증)진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">1천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">1천만원</td><td class="td-pre col-pre">40원</td><td class="td-post col-post" style="color:#4DB888;">100원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">097</td><td class="td-name"><span class="td-name-text">심혈관질환(특정Ⅱ)진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">2천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">2천만원</td><td class="td-pre col-pre">600원</td><td class="td-post col-post" style="color:#4DB888;">900원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">098</td><td class="td-name"><span class="td-name-text">심혈관질환(특정2대)진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">5백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">5백만원</td><td class="td-pre col-pre">405원</td><td class="td-post col-post" style="color:#4DB888;">805원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">101</td><td class="td-name"><span class="td-name-text">항암방사선치료Ⅱ</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">5백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">5백만원</td><td class="td-pre col-pre">40원</td><td class="td-post col-post" style="color:#4DB888;">70원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">102</td><td class="td-name"><span class="td-name-text">항암약물치료Ⅱ</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">5백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">5백만원</td><td class="td-pre col-pre">75원</td><td class="td-post col-post" style="color:#4DB888;">130원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">108</td><td class="td-name"><span class="td-name-text">양성뇌종양진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">3천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">3천만원</td><td class="td-pre col-pre">70원</td><td class="td-post col-post" style="color:#4DB888;">200원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">110</td><td class="td-name"><span class="td-name-text">중대한재생불량성빈혈진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#4DB888;">1천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#4DB888;">1천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#4DB888;">10원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ④ 수술비 -->
+<div class="sec" id="s-surg">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#E8F3FB;">💊</div>
+      <div class="sec-title" style="color:#5AA8D8;">수술비</div>
+    </div>
+    <div class="sec-count" style="background:#E8F3FB;color:#5AA8D8;">35개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">출생전</th><th class="r col-post">출생후</th>
+        <th class="c">납기/만기</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-no">050</td><td class="td-name"><span class="td-name-text">상해수술Ⅱ</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">50만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">50만원</td><td class="td-pre col-pre">195원</td><td class="td-post col-post" style="color:#5AA8D8;">1,490원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">055</td><td class="td-name"><span class="td-name-text">상해수술Ⅲ(수술회당)Ⅱ(1종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">20만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">20만원</td><td class="td-pre col-pre">80원</td><td class="td-post col-post" style="color:#5AA8D8;">452원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">056</td><td class="td-name"><span class="td-name-text">상해수술Ⅲ(수술회당)Ⅱ(2종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">30만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">30만원</td><td class="td-pre col-pre">3원</td><td class="td-post col-post" style="color:#5AA8D8;">255원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">057</td><td class="td-name"><span class="td-name-text">상해수술Ⅲ(수술회당)Ⅱ(3종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">1백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">1백만원</td><td class="td-pre col-pre">10원</td><td class="td-post col-post" style="color:#5AA8D8;">80원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">058</td><td class="td-name"><span class="td-name-text">상해수술Ⅲ(수술회당)Ⅱ(4종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">5백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">5백만원</td><td class="td-pre col-pre">2원</td><td class="td-post col-post" style="color:#5AA8D8;">12원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">059</td><td class="td-name"><span class="td-name-text">상해수술Ⅲ(수술회당)Ⅱ(5종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">1천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">1천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#5AA8D8;">5원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">192</td><td class="td-name"><span class="td-name-text">질병수술Ⅱ(선천포함, 혀유착증제외)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">30만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">30만원</td><td class="td-pre col-pre">960원</td><td class="td-post col-post" style="color:#5AA8D8;">1,575원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">193</td><td class="td-name"><span class="td-name-text">질병수술Ⅱ(선천포함, 경증제외)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">10만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">10만원</td><td class="td-pre col-pre">320원</td><td class="td-post col-post" style="color:#5AA8D8;">516원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">204</td><td class="td-name"><span class="td-name-text">질병수술Ⅳ Q(수술회당, 1종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">20만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">20만원</td><td class="td-pre col-pre">332원</td><td class="td-post col-post" style="color:#5AA8D8;">484원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">205</td><td class="td-name"><span class="td-name-text">질병수술Ⅳ Q(수술회당, 2종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">50만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">50만원</td><td class="td-pre col-pre">211원</td><td class="td-post col-post" style="color:#5AA8D8;">887원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">206</td><td class="td-name"><span class="td-name-text">질병수술Ⅳ Q(수술회당, 3종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">2백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">2백만원</td><td class="td-pre col-pre">1,082원</td><td class="td-post col-post" style="color:#5AA8D8;">622원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">207</td><td class="td-name"><span class="td-name-text">질병수술Ⅳ Q(수술회당, 4종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">5백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">5백만원</td><td class="td-pre col-pre">1,577원</td><td class="td-post col-post" style="color:#5AA8D8;">985원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">208</td><td class="td-name"><span class="td-name-text">질병수술Ⅳ Q(수술회당, 5종)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">1천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">1천만원</td><td class="td-pre col-pre">3,472원</td><td class="td-post col-post" style="color:#5AA8D8;">1,198원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">209</td><td class="td-name"><span class="td-name-text">질병수술Ⅳ Q(다발성선천이상수술)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">10만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">10만원</td><td class="td-pre col-pre">243원</td><td class="td-post col-post" style="color:#5AA8D8;">96원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">232</td><td class="td-name"><span class="td-name-text">조혈모세포이식수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">3천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">3천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#5AA8D8;">159원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">233</td><td class="td-name"><span class="td-name-text">호흡기관련질병수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">50만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">50만원</td><td class="td-pre col-pre">10원</td><td class="td-post col-post" style="color:#5AA8D8;">15원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">242</td><td class="td-name"><span class="td-name-text">충수염수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">30만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">30만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#5AA8D8;">78원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">254</td><td class="td-name"><span class="td-name-text">특정선천이상Ⅱ수술(최초1회한)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">2백만원</span><span class="td-name-term">15년납20세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">2백만원</td><td class="td-pre col-pre">2,658원</td><td class="td-post col-post" style="color:#5AA8D8;">1,178원</td><td class="td-term">15년납20세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">266</td><td class="td-name"><span class="td-name-text">인공와우이식수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">5백만원</span><span class="td-name-term">15년납20세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">5백만원</td><td class="td-pre col-pre">10원</td><td class="td-post col-post" style="color:#5AA8D8;">25원</td><td class="td-term">15년납20세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">246</td><td class="td-name"><span class="td-name-text">모야모야병개두수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">1천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">1천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#5AA8D8;">25원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+
+<tr><td class="td-no">281</td><td class="td-name"><span class="td-name-text">5대장기이식수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">1천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">1천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#5AA8D8;">36원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+
+<tr><td class="td-no">282</td><td class="td-name"><span class="td-name-text">각막이식수술</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">2천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">2천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#5AA8D8;">9원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+
+<tr><td class="td-no">287</td><td class="td-name"><span class="td-name-text">창상봉합술 안면/경부(급여, A형)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">5만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">5만원</td><td class="td-pre col-pre">95원</td><td class="td-post col-post" style="color:#5AA8D8;">106원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+
+<tr><td class="td-no">288</td><td class="td-name"><span class="td-name-text">창상봉합술 안면/경부(급여, B형)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">50만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">50만원</td><td class="td-pre col-pre">174원</td><td class="td-post col-post" style="color:#5AA8D8;">221원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+
+<tr><td class="td-no">289</td><td class="td-name"><span class="td-name-text">창상봉합술 안면/경부(급여, C형)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">50만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">50만원</td><td class="td-pre col-pre">274원</td><td class="td-post col-post" style="color:#5AA8D8;">335원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+
+<tr><td class="td-no">290</td><td class="td-name"><span class="td-name-text">창상봉합술 안면/경부외(급여, A형)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">5만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">5만원</td><td class="td-pre col-pre">57원</td><td class="td-post col-post" style="color:#5AA8D8;">159원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+
+<tr><td class="td-no">291</td><td class="td-name"><span class="td-name-text">창상봉합술 안면/경부외(급여, B형)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">50만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">50만원</td><td class="td-pre col-pre">13원</td><td class="td-post col-post" style="color:#5AA8D8;">106원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+
+<tr><td class="td-no">292</td><td class="td-name"><span class="td-name-text">창상봉합술 안면/경부외(급여, C형)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#5AA8D8;">50만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#5AA8D8;">50만원</td><td class="td-pre col-pre">18원</td><td class="td-post col-post" style="color:#5AA8D8;">121원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ⑤ 입원일당 -->
+<div class="sec" id="s-hosp">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#F2ECFB;">🏥</div>
+      <div class="sec-title" style="color:#9B72D0;">입원일당</div>
+    </div>
+    <div class="sec-count" style="background:#F2ECFB;color:#9B72D0;">7개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">출생전</th><th class="r col-post">출생후</th>
+        <th class="c">납기/만기</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-no">021</td><td class="td-name"><span class="td-name-text">상해입원일당(1-180일)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#9B72D0;">5만원/일</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#9B72D0;">5만원/일</td><td class="td-pre col-pre">220원</td><td class="td-post col-post" style="color:#9B72D0;">1,890원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">027</td><td class="td-name"><span class="td-name-text">상해입원일당(1-30일, 상급종합·1인실)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#9B72D0;">30만원/일</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#9B72D0;">30만원/일</td><td class="td-pre col-pre">6원</td><td class="td-post col-post" style="color:#9B72D0;">33원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">161</td><td class="td-name"><span class="td-name-text">질병입원일당Ⅱ(1-30일)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#9B72D0;">2만원/일</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#9B72D0;">2만원/일</td><td class="td-pre col-pre">6,018원</td><td class="td-post col-post" style="color:#9B72D0;">2,604원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">162</td><td class="td-name"><span class="td-name-text">질병입원일당Ⅱ(1-180일)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#9B72D0;">5만원/일</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#9B72D0;">5만원/일</td><td class="td-pre col-pre">16,730원</td><td class="td-post col-post" style="color:#9B72D0;">7,320원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">164</td><td class="td-name"><span class="td-name-text">질병입원일당Ⅱ(1-180일, 종합병원)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#9B72D0;">3만원/일</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#9B72D0;">3만원/일</td><td class="td-pre col-pre">5,625원</td><td class="td-post col-post" style="color:#9B72D0;">2,826원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">167</td><td class="td-name"><span class="td-name-text">질병입원일당Ⅱ(1-30일, 상급종합·1인실)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#9B72D0;">30만원/일</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#9B72D0;">30만원/일</td><td class="td-pre col-pre">540원</td><td class="td-post col-post" style="color:#9B72D0;">690원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">171</td><td class="td-name"><span class="td-name-text">질병입원일당Ⅱ(1-180일, 중환자실)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#9B72D0;">10만원/일</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#9B72D0;">10만원/일</td><td class="td-pre col-pre">13,310원</td><td class="td-post col-post" style="color:#9B72D0;">2,130원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ⑥ 상해·골절·화상 -->
+<div class="sec" id="s-injury">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#FFEEEE;">🩹</div>
+      <div class="sec-title" style="color:#F97B7B;">상해·골절·화상</div>
+    </div>
+    <div class="sec-count" style="background:#FFEEEE;color:#F97B7B;">10개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">출생전</th><th class="r col-post">출생후</th>
+        <th class="c">납기/만기</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-no">001</td><td class="td-name"><span class="td-name-text">기본계약(상해후유장해)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">1억원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">1억원</td><td class="td-pre col-pre">240원</td><td class="td-post col-post" style="color:#F97B7B;">1,620원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">008</td><td class="td-name"><span class="td-name-text">골절진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">30만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">30만원</td><td class="td-pre col-pre">192원</td><td class="td-post col-post" style="color:#F97B7B;">2,268원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">009</td><td class="td-name"><span class="td-name-text">골절진단(치아파절제외)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">20만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">20만원</td><td class="td-pre col-pre">128원</td><td class="td-post col-post" style="color:#F97B7B;">1,034원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">013</td><td class="td-name"><span class="td-name-text">화상진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">1백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">1백만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#F97B7B;">682원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">014</td><td class="td-name"><span class="td-name-text">중증화상/부식진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">3천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">3천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#F97B7B;">51원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">049</td><td class="td-name"><span class="td-name-text">상해흉터성형수술Ⅱ</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">15만원/cm</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">15만원/cm</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#F97B7B;">75원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">064</td><td class="td-name"><span class="td-name-text">질병후유장해</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">5천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">5천만원</td><td class="td-pre col-pre">290원</td><td class="td-post col-post" style="color:#F97B7B;">540원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">113</td><td class="td-name"><span class="td-name-text">중증세균성수막염진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">3천만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">3천만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#F97B7B;">195원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">124</td><td class="td-name"><span class="td-name-text">기흉진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">1백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">1백만원</td><td class="td-pre col-pre">49원</td><td class="td-post col-post" style="color:#F97B7B;">190원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">178</td><td class="td-name"><span class="td-name-text">독감(인플루엔자)입원일당(1-30일)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#F97B7B;">3만원/일</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#F97B7B;">3만원/일</td><td class="td-pre col-pre">123원</td><td class="td-post col-post" style="color:#F97B7B;">216원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ⑦ 생활·배상 -->
+<div class="sec" id="s-life" style="display:none;">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#FFF8DC;">🛡️</div>
+      <div class="sec-title" style="color:#D4A500;">생활·배상</div>
+    </div>
+    <div class="sec-count" style="background:#FFF8DC;color:#D4A500;">0개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">출생전</th><th class="r col-post">출생후</th>
+        <th class="c">납기/만기</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ⑧ 산모특약 -->
+<div class="sec" id="s-mom">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#F2ECFB;">👩</div>
+      <div class="sec-title" style="color:#A084D0;">산모특약 <span style="font-size:11px;font-weight:500;color:#A084D0;">(피보험자: 정유진)</span></div>
+    </div>
+    <div class="sec-count" style="background:#F2ECFB;color:#A084D0;">1개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">보험료</th><th class="r col-post">납기/만기</th>
+        <th class="c">피보험자</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-no">1</td><td class="td-name"><span class="td-name-text">상해후유장해(80%이상) <span class="tae-badge moma-badge">산모</span></span><span class="td-name-sub"><span class="td-name-amt" style="color:#A084D0;">5천만원</span><span class="td-name-term">20년납30년만기</span></span></td><td class="td-amt" style="color:#A084D0;">5천만원</td><td class="td-pre col-pre">195원</td><td class="td-post col-post" style="color:#A084D0;">20년납30년만기</td><td class="td-term">정유진(산모)</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ⑨ 납입지원·기타 -->
+<div class="sec" id="s-etc">
+  <div class="sec-hdr" onclick="toggleSec(this)">
+    <div class="sec-hdr-left">
+      <div class="sec-ico" style="background:#F5F7FA;">⚙️</div>
+      <div class="sec-title" style="color:#8B92A8;">납입지원·기타</div>
+    </div>
+    <div class="sec-count" style="background:#F5F7FA;color:#8B92A8;">7개 가입</div>
+    <div class="sec-arrow"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#9299B2" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="sec-body">
+    <table class="cov-table">
+      <thead><tr>
+        <th>No.</th><th>담보명</th><th class="r">가입금액</th>
+        <th class="r col-pre">출생전</th><th class="r col-post">출생후</th>
+        <th class="c">납기/만기</th><th class="c">가입</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-no">002</td><td class="td-name"><span class="td-name-text">보험료납입면제대상</span><span class="td-name-sub"><span class="td-name-amt" style="color:#8B92A8;">10만원</span><span class="td-name-term">전기납20년만기</span></span></td><td class="td-amt" style="color:#8B92A8;">10만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#8B92A8;">16원</td><td class="td-term">전기납20년만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">003</td><td class="td-name"><span class="td-name-text">보험료납입지원(유사암진단Ⅱ)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#8B92A8;">2만5,457원/월</span><span class="td-name-term">전기납20년만기</span></span></td><td class="td-amt" style="color:#8B92A8;">2만5,457원/월</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#8B92A8;">22원</td><td class="td-term">전기납20년만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">127</td><td class="td-name"><span class="td-name-text">결핵진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#8B92A8;">10만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#8B92A8;">10만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#8B92A8;">1원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">142</td><td class="td-name"><span class="td-name-text">크론병진단</span><span class="td-name-sub"><span class="td-name-amt" style="color:#8B92A8;">5백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#8B92A8;">5백만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#8B92A8;">17원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">153</td><td class="td-name"><span class="td-name-text">건선특정치료(연간1회한, 급여)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#8B92A8;">1백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#8B92A8;">1백만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#8B92A8;">4원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">368</td><td class="td-name"><span class="td-name-text">자동차사고(스쿨존내교통사고)</span><span class="td-name-sub"><span class="td-name-amt" style="color:#8B92A8;">50만원</span><span class="td-name-term">10년납13세만기</span></span></td><td class="td-amt" style="color:#8B92A8;">50만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#8B92A8;">5원</td><td class="td-term">10년납13세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+        <tr><td class="td-no">377</td><td class="td-name"><span class="td-name-text">의료사고법률비용</span><span class="td-name-sub"><span class="td-name-amt" style="color:#8B92A8;">2백만원</span><span class="td-name-term">20년납30세만기</span></span></td><td class="td-amt" style="color:#8B92A8;">2백만원</td><td class="td-pre col-pre">-</td><td class="td-post col-post" style="color:#8B92A8;">1원</td><td class="td-term">20년납30세만기</td><td class="td-ok"><span class="badge-ok">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /sections -->
+
+<script>
+function toggleSec(hdr) {
+  const sec = hdr.closest('.sec');
+  sec.classList.toggle('open');
+}
+function scrollToSec(id) {
+  const el = document.getElementById(id);
+  if (el) { el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.add('open'); }
+}
+// 첫 번째 섹션 자동 오픈
+document.addEventListener('DOMContentLoaded', () => {
+  const first = document.querySelector('.sec');
+  if (first) first.classList.add('open');
+});
+</script>
+</body>
+</html>
